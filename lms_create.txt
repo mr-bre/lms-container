@@ -1,0 +1,12 @@
+sudo podman create -it \
+  --restart no \
+  --name lms \
+  --hostname lms \
+  --network vlan170 \
+  --mac-address 02:AA:AA:AA:AA:01 \
+  --userns keep-id:uid=1000,gid=1000 \
+  --group-add keep-groups \
+  --device nvidia.com/gpu=all \
+  -e LMS_SERVER_BIND=0.0.0.0 \
+  -v <models path>:/home/user/.lmstudio/models \
+  lms
